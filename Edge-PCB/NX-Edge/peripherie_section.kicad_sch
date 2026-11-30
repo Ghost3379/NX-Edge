@@ -7907,7 +7907,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C7371899.pdf?spm=wm.sxq.inf.ggs___wm.ddx.10.xqy&lcsc_vid=FABfXwIFQwMMUwYDQAcKVQBTQFBWVV1TQ1FXBFdTQFAxVlNeTlFbVlBRR1NaUTtW"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C7371904.pdf"
 			(at 124.46 95.25 90)
 			(hide yes)
 			(show_name no)
@@ -7940,7 +7940,7 @@
 				)
 			)
 		)
-		(property "Name" "XL-1608UOC-06FJ"
+		(property "Name" "XL-1608UBC-06A"
 			(at 124.46 95.25 90)
 			(hide yes)
 			(show_name no)
