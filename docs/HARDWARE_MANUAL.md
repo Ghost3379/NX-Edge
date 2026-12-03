@@ -1,8 +1,8 @@
 # NX-Edge Hardware Reference Manual
 
-> **Document Version:** 1.0  
+> **Document Version:** 1.1  
 > **Form Factor:** M.2 2260 Key B (6-Layer Single-Sided PCB)  
-> **Compute Core:** Espressif ESP32-S3 (Dual-Core Xtensa LX7 @ 240 MHz, 512 KB SRAM, 16 MB QSPI Flash)
+> **Compute Core:** Espressif `ESP32-S3FN8` (Dual-Core Xtensa LX7 @ 240 MHz, 512 KB SRAM, 8 MB Internal QSPI Flash, 8 MB External QSPI PSRAM)
 
 ---
 
@@ -20,7 +20,7 @@
 | **System Power Rail** | $V_{IN}$ | 3.0 | 4.2–5.0 | 5.5 | V | Auto-switched: $V_{BUS} - V_{diode}$ or $V_{BAT}$. |
 | **System Logic Rail** | $+3V3$ | 3.25 | 3.3 | 3.35 | V | Output from TI TLV62569 buck converter. |
 | **Buck Max Continuous Current** | $I_{3V3}$ | — | — | 2.0 | A | Continuous capacity across all 3.3V logic. |
-| **LiPo Charge Current** | $I_{CHG}$ | 600 | 700 | 800 | mA | Standalone TI BQ25170 linear charger. |
+| **LiPo Charge Current** | $I_{CHG}$ | — | 601 | 800 | mA | Standalone TI BQ25170 linear charger (`R3 = 499 Ω`). |
 | **GPIO Logic Level** | $V_{IO}$ | 0.0 | 3.3 | 3.6 | V | **NOT 5V tolerant.** Absolute max is 3.6V. |
 | **Operating Temperature** | $T_{OPR}$ | -20 | 25 | 70 | °C | Industrial grade passive & active components. |
 
@@ -31,7 +31,7 @@
 All active ICs, connectors, and passives are populated on the **Top layer (`F.Cu`)**. The bottom is flat copper and solder mask with zero SMD components.
 
 <p align="center">
-  <img src="pictures/NX-Edge_v1p0_Top.png" alt="NX-Edge Top-Down 3D Render" width="70%">
+  <img src="pictures/NX-Edge_MK1re_20k_raytraced_top.png" alt="NX-Edge Top-Down 20K Raytraced 3D Render" width="70%">
 </p>
 <p align="center">
   <em>NX-Edge Top-Down 3D View — M.2 2260 Key B form factor with single-sided top assembly.</em>
@@ -116,10 +116,11 @@ The GAIN pin connects to test point **`TP1`** (clearly labeled with a **`G`** on
 | **6 dB** | Connect `TP1` directly to `VIN`. |
 | **3 dB** | Connect a $100\,\text{k}\Omega$ resistor between `TP1` and `VIN`. |
 
-#### SD_MODE Resistor (`R35`)
-Resistor `R35` ($680\,\text{k}\Omega$, 0402) connects between `LRCLK` and the `SD_MODE` pin. In accordance with the MAX98357A datasheet:
-* **$680\,\text{k}\Omega$ to `LRCLK` (Default):** Configures the amplifier to output **Mono Sum $((L + R) / 2)$**, mixing both audio channels into a single speaker output.
-* **Pulling `SD_MODE` to GND:** Shuts down the IC into ultra-low quiescent sleep ($<1\,\mu\text{A}$).
+#### Hardware Shutdown & Channel Mix (`GPIO45` + `R35`)
+Resistor `R35` ($680\,\text{k}\Omega$, 0402) connects between **`GPIO45`** and the `SD_MODE` pin, which has an internal $100\,\text{k}\Omega$ pull-down to `GND`:
+* **`GPIO45 = HIGH` (`3.3V`):** Forms a divider ($3.3\text{V} \times \frac{100\,\text{k}\Omega}{680\,\text{k}\Omega + 100\,\text{k}\Omega} = 0.423\text{V}$), configuring the MAX98357A to output **Mono Sum $((L + R) / 2)$**.
+* **`GPIO45 = LOW` or Floating (Default / Deep Sleep):** `SD_MODE` is pulled to $0\,\text{V}$ by the internal $100\,\text{k}\Omega$ pull-down, putting the amplifier into ultra-low quiescent shutdown ($0.6\,\mu\text{A}$ vs. $2.4\,\text{mA}$ idle).
+* **Boot-Safe Strapping:** Because `R35` + `SD_MODE` pull `GPIO45` strictly to `GND` at reset, `GPIO45` remains `LOW` at boot (`3.3V` `VDD_SPI`) with zero speaker pop.
 
 ---
 
@@ -145,7 +146,7 @@ Ultra-low-power RTC with embedded $32.768\,\text{kHz}$ quartz crystal. Typical c
 ```
 
 1. **Option A: Onboard SMD Supercapacitor (`C34`):**
-   * Footprint `C34` accommodates a Seiko `CPH3225A` (3.3V, 11 mF) SMD supercapacitor, connected via series resistor `R22`.
+   * Footprint `C34` accommodates a Seiko `CPH3225A` (3.3V, 11 mF) SMD supercapacitor, connected via an unpopulated (`DNP`) 0603 resistor pad `R22` (solder a `0 Ω`–`1 kΩ` 0603 resistor if using `C34`).
    * **Software Configuration:** Enable the internal trickle charger in RV-3028 register `0x35` (`EEPROM Backup Register`). The chip automatically charges the capacitor from 3.3V when the board is powered.
 2. **Option B: External Primary Lithium Coin Cell (CR1220 / CR2025 / CR2032):**
    * Solder an external coin-cell holder to the `VBCK` pad / net.
@@ -204,7 +205,7 @@ For transmission line impedance calculations ($Z_0 = 51.44\,\Omega$), stackup eq
 
 ### 4.7 Hardware Buttons & Power-On-Reset Circuit
 
-* **`SW1` (RST):** Alps `SKTAAAE010` tactile button wired to the ESP32-S3 `CHIP_PU` pin with the recommended hardware Power-On-Reset (POR) delay network ($10\,\text{k}\Omega$ pullup and $100\,\text{nF}$ capacitor to ground) ensuring clean startup sequencing.
+* **`SW1` (RST):** Alps `SKTAAAE010` tactile button wired to the ESP32-S3 `CHIP_PU` pin with the recommended hardware Power-On-Reset (POR) delay network ($10\,\text{k}\Omega$ pullup `R10` and $1\,\mu\text{F}$ capacitor `C15` to ground) ensuring clean startup sequencing.
 * **`SW2` (BOOT):** Alps `SKTAAAE010` tactile button connected directly to **`GPIO0`** and Ground.
 * **Manual Bootloader Entry:** Hold `SW2` (BOOT) -> Click `SW1` (RST) -> Release `SW2`.
 
@@ -228,6 +229,13 @@ All onboard I2C peripherals share a single hardware I2C bus:
 ## 6. Interface & Pinout Tables
 
 ### 6.1 M.2 Key B Edge Connector (75 Pins)
+
+<p align="center">
+  <img src="pictures/NX-Edge_M2_pinout.png" alt="NX-Edge M.2 Key B Pinout & Onboard Hardware Map" width="90%">
+</p>
+<p align="center">
+  <em>NX-Edge M.2 Key B Pinout & Onboard Hardware Control Map.</em>
+</p>
 
 Standard M.2 Key B form factor.  
 * **FRONT (Top Side):** Odd numbered pins (1, 3, 5 ... 75)
@@ -269,7 +277,7 @@ Standard M.2 Key B form factor.
 | **38** | BACK | `IO37` | I/O | **Dedicated GPIO37** |
 | **39** | FRONT | `GND` | Power | Ground Return |
 | **40** | BACK | `IO16` | I/O | **Dedicated GPIO16** |
-| **41** | FRONT | `NPDE_IN` | Input | External NeoPixel Data Input to driver |
+| **41** | FRONT | `NPDE_OUT` | Output | Chained NeoPixel Data Out (from onboard `U8` `DOUT`) |
 | **42** | BACK | `IO36` | I/O | **Dedicated GPIO36** |
 | **43** | FRONT | `CTRL_NP` | Input | NeoPixel Power Rail Enable (IO12) |
 | **44** | BACK | `IO17` | I/O | **Dedicated GPIO17** |
@@ -287,9 +295,9 @@ Standard M.2 Key B form factor.
 | **56** | BACK | `NC` | — | Unconnected |
 | **57** | FRONT | `GND` | Power | Ground Return |
 | **58** | BACK | `NC` | — | Unconnected |
-| **59** | FRONT | `NC` | — | Unconnected |
+| **59** | FRONT | `IO47` | I/O | **Dedicated GPIO47** |
 | **60** | BACK | `IO14` | I/O | **Dedicated GPIO14** |
-| **61** | FRONT | `NC` | — | Unconnected |
+| **61** | FRONT | `IO48` | I/O | **Dedicated GPIO48** |
 | **62** | BACK | `IO18` | I/O | **Dedicated GPIO18** |
 | **63** | FRONT | `GND` | Power | Ground Return |
 | **64** | BACK | `RX` | Input | UART0 RX (Hardware Console) |
@@ -311,13 +319,13 @@ Standard M.2 Key B form factor.
 
 | Category | GPIO Numbers | Description |
 | :--- | :--- | :--- |
-| **Fully Free GPIOs** | `IO1`, `IO11`, `IO14`, `IO15`, `IO16`, `IO17`, `IO18`, `IO36`, `IO37` | **9 dedicated general-purpose pins** routed directly to the M.2 card edge with zero onboard conflicts. |
+| **Fully Free GPIOs** | `IO1`, `IO11`, `IO14`, `IO15`, `IO16`, `IO17`, `IO18`, `IO36`, `IO37`, `IO47`, `IO48` | **11 dedicated general-purpose pins** routed directly to the M.2 card edge with zero onboard conflicts. |
 | **Shared Bus Pins** | `IO8` (SDA), `IO9` (SCL), `RX` (GPIO44), `TX` (GPIO43) | Routed to M.2 and edge breakouts; shared with onboard I2C sensors or console UART. |
 | **Audio I2S Pins** | `IO33` (BCLK), `IO34` (DIN), `IO35` (LRCLK) | Dedicated to the onboard MAX98357A audio amplifier. |
 | **MicroSD SDMMC** | `IO38` (CMD), `IO39` (CLK), `IO40` (D0), `IO41` (D1), `IO42` (D2), `IO2` (D3) | Dedicated to native 4-bit hardware SD card socket. |
-| **Internal Controls** | `IO4` (NeoPixel Data), `IO10` (RF Switch), `IO12` (NeoPixel Power Cut), `IO13` (User LED) | Dedicated to onboard switches and status indicators. |
-| **Sensor Interrupts**| `IO5` (BNO085 IMU), `IO6` (RV-3028 RTC), `IO7` (MAX17048 Gauge) | Open-drain active-low interrupt lines. |
-| **Strapping Pins** | `IO0` (Bootloader), `IO3` (JTAG) | Read at boot. `IO0` is pulled high and connected to `SW2`. |
+| **Internal Controls** | `IO4` (NeoPixel Data), `IO10` (RF Switch), `IO12` (NeoPixel Power Cut), `IO13` (User LED), `IO21` (USB Detect `~PG`), `IO45` (Audio Amp `SD_MODE`) | Dedicated to onboard switches, status indicators, and power-saving controls. |
+| **Sensor Interrupts**| `IO5` (BNO085 IMU), `IO6` (RV-3028 RTC), `IO7` (MAX17048 Gauge) | Open-drain active-low interrupt lines (`4.7 kΩ` pull-ups). |
+| **Strapping Pins** | `IO0` (Bootloader), `IO3` (`JTAG_SEL`, unused), `IO45` (`VDD_SPI`, pulled LOW at boot via `R35`), `IO46` (`LOG_PRINT`, unused) | Read at reset. `IO0` is connected to `SW2` (BOOT). |
 
 ---
 
@@ -334,12 +342,12 @@ Four breakout headers are placed along the perimeter with 2.54 mm pin spacing:
 
 #### Left Edge (Logic, Power & Serial)
 * **`J9` (6-Pin Power & Logic):**
-  * Pin 1: `3V3`
-  * Pin 2: `GND`
-  * Pin 3: `RST`
-  * Pin 4: `IO0` (Boot)
-  * Pin 5: `IO1` (Free ADC1_CH0)
-  * Pin 6: `IO11` (Free ADC2_CH0)
+  * Pin 1: `VBUS` (5V USB)
+  * Pin 2: `+3V3` (3.3V Buck Out)
+  * Pin 3: `RST` (Active-Low Reset)
+  * Pin 4: `IO1` (Free ADC1_CH0)
+  * Pin 5: `IO11` (Free ADC2_CH0)
+  * Pin 6: `GND`
 * **`J5` (4-Pin I2C & Console):**
   * Pin 1: `IO9` (SCL)
   * Pin 2: `IO8` (SDA)
@@ -348,9 +356,9 @@ Four breakout headers are placed along the perimeter with 2.54 mm pin spacing:
 
 #### Right Edge (Power & Audio Outputs)
 * **`J7` (3-Pin NeoPixel Strip):**
-  * Pin 1: `VN` (Switched Power: 5V USB / VBAT battery)
-  * Pin 2: `NPD_IN` (3.3V Data from IO4)
-  * Pin 3: `GND` (Ground return)
+  * Pin 1: `GND` (Ground return)
+  * Pin 2: `NPDE_OUT` (Chained Data Out from onboard `U8`)
+  * Pin 3: `VN` (Switched Power: 5V USB / VBAT battery)
 * **`J2` (2-Pin Speaker Out):**
   * Pin 1: `Audio+` (MAX98357A BTL output)
   * Pin 2: `Audio-` (MAX98357A BTL output)
@@ -373,6 +381,8 @@ Four breakout headers are placed along the perimeter with 2.54 mm pin spacing:
 #define PIN_NEO_PWR       12  // NeoPixel Rail Power Switch (HIGH = ON)
 #define PIN_NEO_DATA       4  // Onboard WS2812B Data
 #define PIN_RF_CTRL       10  // RF Switch (LOW = Chip Ant, HIGH = U.FL)
+#define PIN_AMP_EN        45  // MAX98357A Audio Amp Enable (HIGH = ON, LOW = 0.6uA Shutdown)
+#define PIN_USB_DETECT    21  // BQ25170 ~PG USB Power Good (LOW = USB Connected)
 #define PIN_I2C_SDA        8  // Shared I2C Data
 #define PIN_I2C_SCL        9  // Shared I2C Clock
 

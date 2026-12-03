@@ -12,14 +12,17 @@ General:
     [x] Update graphics and block diagrams with drawio/kicad renders
 [ ] KiCad [ symbol/ footprint/ 3d model] for people who want to implement it in their build
 
-
+MK1 URGENT FIXES:
+[x] IMPORTANT: Swap Oscillator footprint to have oscialtar pads diagonal (Y1, 40MHz for ESP)
+[x] Clear psram gpios (IO33-IO37)
+[x] Reroute GPIOs
+[x] Pull SD_mode to IO45 for amplifier toggle
 
 
 
 IDEAS for MK2:
 [ ] Swap to ESP32-S31 (or S4 when out)
 [ ] Have VN on M2 conector
-[ ] M.2 Screw mount should be plated and maybe move to corner 
 [ ] More GPIOs on Edge conector and castalated holes
 [ ] More flash or RAM, or both
 [ ] Maybe motor driver?

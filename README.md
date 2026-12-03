@@ -6,10 +6,10 @@
 ---
 
 <p align="center">
-  <img src="docs/pictures/NX-Edge_v1p0_Top.png" alt="NX-Edge M.2 2260 16K 3D Top View" width="70%">
+  <img src="docs/pictures/NX-Edge_MK1re_20k_raytraced_top.png" alt="NX-Edge M.2 2260 20K Raytraced Top View" width="70%">
 </p>
 <p align="center">
-  <em>NX-Edge Top View — 100% single-sided top assembly with 45° ESP32-S3, QSPI Flash, BNO085 IMU, RV-3028 RTC, MAX98357A Audio Amp, MicroSD slot, LiPo Charger & Fuel Gauge.</em>
+  <em>NX-Edge Top View — 100% single-sided top assembly with 45° ESP32-S3FN8, 8 MB Quad PSRAM, BNO085 IMU, RV-3028 RTC, MAX98357A Audio Amp, MicroSD slot, LiPo Charger & Fuel Gauge.</em>
 </p>
 
 <p align="center">
@@ -49,11 +49,11 @@ Built on a **6-layer PCB** with **100% single-sided component placement** (zero 
 
 | Subsystem / Block | Status | Key Components & Implementation Details |
 | :--- | :---: | :--- |
-| **Compute Core** | **Routed** | ESP32-S3 (bare QFN-56 @ 45°), 40 MHz 2016 crystal with symmetrical wings, decoupling network on power rails. |
-| **Flash Memory** | **Routed** | 16 MB Winbond `W25Q128JVPIQ` (WSON-8), inline decoupling, Quad-SPI bus routed on internal Layer 3 stripline. |
+| **Compute Core** | **Routed** | `ESP32-S3FN8` (QFN-56 @ 45°, **8 MB internal Quad Flash**), 40 MHz 2016 crystal (`Y1`), decoupling network on power rails. |
+| **PSRAM** | **Routed** | 8 MB AP Memory `APS6404L-3SQR-ZR` (USON-8 `3×2 mm`, 3.3V Quad SPI on `SPICS1`), leaving `IO33–37` and `IO47–48` free. |
 | **RF Front-End** | **Routed** | Ignion `NN02-201` ceramic antenna + Hirose U.FL receptacle + Infineon `BGS12WN6` SPDT RF switch (`RF_CTRL`). |
-| **USB Type-C** | **Routed** | Reversible Type-C receptacle, `USBLC6-2SC6` ESD array, dual $5.1\,\text{k}\Omega$ CC pulldowns (`R20`/`R21`), D+/D- internal stripline. |
-| **LiPo Charging** | **Routed** | TI `BQ25170` autonomous linear charger (600–800 mA), status LED, horizontal JST-PH 2.0mm connector (`P1`/`P2`). |
+| **USB Type-C** | **Routed** | Reversible Type-C receptacle, `USBLC6-2P6` ESD array, dual $5.1\,\text{k}\Omega$ CC pulldowns (`R20`/`R21`), D+/D- internal stripline. |
+| **LiPo Charging** | **Routed** | TI `BQ25170` autonomous linear charger (~601 mA), status LED, `~PG` USB detect on `IO21` (`4.7 kΩ` pull-up), JST-PH 2.0mm connector (`P1`). |
 | **Battery Power Switch** | **Routed** | Solder jumper & switch pads `JP2` (`[ SW ]`) to wire a physical power toggle switch (must be ON to charge). |
 | **Buck Regulator** | **Routed** | TI `TLV62569` synchronous buck converter delivering continuous **3.3V @ 2.0A** with low ripple. |
 | **Fuel Gauge** | **Routed** | Maxim `MAX17048` ModelGauge™ I2C fuel gauge (`0x36`) for cell voltage ($V_{CELL}$) and SoC% without IR drop. |
@@ -62,8 +62,8 @@ Built on a **6-layer PCB** with **100% single-sided component placement** (zero 
 | **6-Layer Stackup** | **Routed** | 6-layer stackup with 0.45 mm / 0.25 mm standard through-hole vias for clean signal integrity. |
 | **MicroSD Slot** | **Routed** | Molex 105162 push-pull slot running in native **4-bit hardware SDMMC** mode via dedicated internal stripline bus. |
 | **Motion Sensor** | **Routed** | CEVA / Hillcrest Labs `BNO085` 9-DOF IMU with dedicated 32.768 kHz quartz crystal and sensor-fusion engine. |
-| **Audio Amplifier** | **Routed** | Maxim `MAX98357A` I2S Class-D mono amplifier delivering up to 3.2W into 4Ω directly from `VIN` (Bridge-Tied Load speaker output). |
-| **RTC Subsystem** | **Routed** | Micro Crystal `RV-3028-C7` extreme low-power ($45\,\text{nA}$) real-time clock with backup capacitor. |
+| **Audio Amplifier** | **Routed** | Maxim `MAX98357A` I2S Class-D mono amplifier delivering up to 3.2W into 4Ω directly from `VIN`, with `GPIO45` hardware shutdown (`0.6 µA` idle). |
+| **RTC Subsystem** | **Routed** | Micro Crystal `RV-3028-C7` extreme low-power ($45\,\text{nA}$) real-time clock with `CPH3225A` supercap footprint (`C34`) and `0603` DNP resistor (`R22`). |
 | **Hardware Buttons** | **Routed** | Dual Alps `SKTAAAE010` ($0.53\text{ mm}$ height) tactile buttons for **BOOT** (`IO0`) and **RST** with hardware Power-On-Reset (POR) delay circuit. |
 | **Routing Status** | **100% Complete** | 100% routed on all 6 layers using **standard through-hole vias only** (0 blind, 0 buried). |
 
@@ -77,10 +77,10 @@ To ensure signal integrity and separate the 2.4 GHz RF stage from digital signal
 | :---: | :---: | :---: | :--- |
 | **L1** | `F.Cu` | Mixed / Top | Component mounting, 2.4 GHz RF transmission line, localized power pours (`VIN`, `+3V3`, `VBAT`). |
 | **L2** | `In1.Cu` | Plane | **Solid Ground Plane (GND):** Return path and shield directly below Top layer. |
-| **L3** | `In2.Cu` | Stripline Sig | **Internal Signals:** Shielded striplines for **USB D+/D-**, **Flash Quad-SPI**, and **SDMMC**. |
-| **L4** | `In3.Cu` | Power Plane | **Power Plane Mosaic:** Low-impedance internal distribution for `+3V3`, `VBUS`, and `VBAT`. |
+| **L3** | `In2.Cu` | Stripline Sig | **Internal Signals:** Shielded striplines for **USB D+/D-**, **PSRAM Quad-SPI**, and **SDMMC**. |
+| **L4** | `In3.Cu` | Power Plane | **Power Plane Mosaic:** Low-impedance internal distribution for `+3V3`, `VBAT`, and `GND`. |
 | **L5** | `In4.Cu` | Plane | **Secondary Solid Ground Plane (GND):** Complete ground shield referencing Bottom layer. |
-| **L6** | `B.Cu` | Mixed / Bottom | Non-critical escape routing, switched `VN` power plane, M.2 docking fingers, and edge test pads. |
+| **L6** | `B.Cu` | Mixed / Bottom | Escape routing, `VBUS` power pour (with `RF-AREA` keepout), M.2 docking fingers, and edge test pads. |
 
 * **Via Geometry & Cost Efficiency:** Optimized to **0.45 mm pad diameter / 0.25 mm drill hole** (0.1 mm annular ring). The entire board is routed using **standard through-hole vias only** (0 blind, 0 buried, and 0 laser micro-vias), keeping prototype fabrication compatible with standard, low-cost fab pools.
 
@@ -146,8 +146,8 @@ The NX-Edge implements an autonomous, low-loss **Power-Path management architect
   * IMU 3-axis coordinate triad ($X, Y, Z$) and chip boundary outline.
   * MicroSD card insertion icon with contact orientation.
 * **Edge Breakouts (2.54 mm pitch):** 15 edge breakout holes:
-  * **Left Edge (Logic/Power):** `J9` (6-pin: `3V3`, `GND`, `RST`, `IO0`, `IO1`, `IO11`) and `J5` (4-pin: `IO8`/SDA, `IO9`/SCL, `RX`, `TX`).
-  * **Right Edge (Power/Audio):** `J7` (3-pin: NeoPixel `VN`, `NPD_IN`, `GND`) and `J2` (2-pin: Speaker `Audio+`, `Audio-`).
+  * **Left Edge (Logic/Power):** `J9` (6-pin: `VBUS`, `+3V3`, `RST`, `IO1`, `IO11`, `GND`) and `J5` (4-pin: `IO9`/SCL, `IO8`/SDA, `RX`, `TX`).
+  * **Right Edge (Power/Audio):** `J7` (3-pin: `GND`, `NPDE_OUT`, `VN`) and `J2` (2-pin: Speaker `Audio+`, `Audio-`).
   * *Breadboard & Prototyping Note:* While each individual rail uses standard 2.54 mm pitch and both sides align at the exact same height, the $22.0\text{ mm}$ board width is dictated by the M.2 standard and does not fall on a 2.54 mm grid ($22\text{ mm} \approx 8.66\text{ pitches}$). Vertical pin headers populated on both edges simultaneously will not span a single breadboard across the center ravine.  
     **Recommendation:** Solder pin headers to the IO/logic side (`J9`/`J5`) to plug into a breadboard. For the power/output side (`J7` NeoPixel and `J2` Audio), direct wire soldering or fly-leads are recommended anyway for power delivery and signal integrity—or simply leave them unpopulated if not needed.
 

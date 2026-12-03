@@ -4495,16 +4495,6 @@
 	)
 	(wire
 		(pts
-			(xy 176.53 129.54) (xy 176.53 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "02e1bef0-6dad-48f1-af3f-ae41c56dc7d2")
-	)
-	(wire
-		(pts
 			(xy 265.43 129.54) (xy 265.43 132.08)
 		)
 		(stroke
@@ -4515,7 +4505,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 129.54) (xy 176.53 129.54)
+			(xy 200.66 129.54) (xy 186.69 129.54)
 		)
 		(stroke
 			(width 0)
@@ -4992,6 +4982,16 @@
 			(type default)
 		)
 		(uuid "6d24e804-f80b-4bc3-904e-fc02632f04cb")
+	)
+	(wire
+		(pts
+			(xy 179.07 129.54) (xy 176.53 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d3cf42f-546c-4c79-ad60-4bb5e8f09b52")
 	)
 	(wire
 		(pts
@@ -5472,16 +5472,6 @@
 			(type default)
 		)
 		(uuid "be516692-6e97-4894-9b27-f3c2968c4c56")
-	)
-	(wire
-		(pts
-			(xy 176.53 116.84) (xy 176.53 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c0f2883d-9b30-43fa-a2ff-be2788eefe57")
 	)
 	(wire
 		(pts
@@ -6160,6 +6150,17 @@
 		)
 		(uuid "75d871b1-4554-4308-b611-b7a8fe330fd8")
 	)
+	(hierarchical_label "CTRL_AMP"
+		(shape input)
+		(at 176.53 129.54 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "84d7518f-9359-47e0-bd47-011f6df14831")
+	)
 	(hierarchical_label "SD_CMD"
 		(shape bidirectional)
 		(at 177.7029 60.4665 180)
@@ -6690,7 +6691,7 @@
 		(dnp no)
 		(uuid "14e9dbf3-5617-4e71-abde-ba0904d9f1fd")
 		(property "Reference" "C28"
-			(at 257.81 128.27 90)
+			(at 253.746 124.968 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6701,7 +6702,7 @@
 			)
 		)
 		(property "Value" "220pF"
-			(at 253.492 124.46 90)
+			(at 259.334 123.952 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6754,84 +6755,6 @@
 			(project "NX-Edge"
 				(path "/801a8456-ae35-4380-8992-bdd17fb616f2/abf03440-1dcd-4ee6-8b3f-7e7038149428"
 					(reference "C28")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 176.53 116.84 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "1758325d-b5f6-4882-a1cf-a717e258633a")
-		(property "Reference" "#PWR068"
-			(at 176.53 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 176.53 111.76 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 176.53 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 176.53 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 176.53 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "22324c02-ebec-4aee-a7d3-96a6e527c6e2")
-		)
-		(instances
-			(project "NX-Edge"
-				(path "/801a8456-ae35-4380-8992-bdd17fb616f2/abf03440-1dcd-4ee6-8b3f-7e7038149428"
-					(reference "#PWR068")
 					(unit 1)
 				)
 			)
@@ -8848,7 +8771,7 @@
 		(dnp no)
 		(uuid "6ad14c2f-8046-4f43-b93a-d0e2fec4f4ff")
 		(property "Reference" "C29"
-			(at 266.954 128.27 90)
+			(at 262.636 124.968 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8859,7 +8782,7 @@
 			)
 		)
 		(property "Value" "220pF"
-			(at 262.382 124.46 90)
+			(at 268.224 123.952 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11718,7 +11641,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 176.53 123.19 0)
+		(at 182.88 129.54 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11728,7 +11651,7 @@
 		(dnp no)
 		(uuid "d6b4f053-1bd0-41e2-8513-12c36fb8ae13")
 		(property "Reference" "R35"
-			(at 175.006 121.412 0)
+			(at 180.594 127.508 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11739,7 +11662,7 @@
 			)
 		)
 		(property "Value" "680k"
-			(at 174.752 123.952 0)
+			(at 180.594 131.826 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11750,7 +11673,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 174.752 123.19 90)
+			(at 182.88 131.318 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11761,7 +11684,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 176.53 123.19 0)
+			(at 182.88 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11772,7 +11695,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 176.53 123.19 0)
+			(at 182.88 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

@@ -3412,6 +3412,12 @@
 		(uuid "17ff6fca-6979-4cda-a8ea-0df74bb5a2c9")
 	)
 	(junction
+		(at 248.92 62.23)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1fce7ab4-8e35-4271-b3ab-f4ba61e34353")
+	)
+	(junction
 		(at 59.69 72.39)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3632,6 +3638,16 @@
 			(type default)
 		)
 		(uuid "3198aed8-4df8-4ccc-b0d6-0541815c6ffc")
+	)
+	(wire
+		(pts
+			(xy 248.92 52.07) (xy 248.92 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33d00d25-e8e2-448c-9954-b7bab05b8af8")
 	)
 	(wire
 		(pts
@@ -3975,6 +3991,16 @@
 	)
 	(wire
 		(pts
+			(xy 248.92 30.48) (xy 248.92 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a6dfd8b4-bab7-45cf-b0b8-05658f120297")
+	)
+	(wire
+		(pts
 			(xy 67.31 72.39) (xy 71.12 72.39)
 		)
 		(stroke
@@ -4105,6 +4131,16 @@
 	)
 	(wire
 		(pts
+			(xy 248.92 62.23) (xy 270.51 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e3334416-d48c-42a3-8031-4bf28beabd91")
+	)
+	(wire
+		(pts
 			(xy 265.43 50.8) (xy 265.43 57.15)
 		)
 		(stroke
@@ -4125,7 +4161,7 @@
 	)
 	(wire
 		(pts
-			(xy 229.87 62.23) (xy 236.22 62.23)
+			(xy 229.87 62.23) (xy 248.92 62.23)
 		)
 		(stroke
 			(width 0)
@@ -4255,7 +4291,7 @@
 	)
 	(hierarchical_label "USB_DETECT"
 		(shape output)
-		(at 236.22 62.23 0)
+		(at 270.51 62.23 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4712,6 +4748,7 @@
 	(symbol
 		(lib_id "Device:R")
 		(at 232.41 35.56 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4719,10 +4756,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "1b0f37b2-7eb1-4b1d-a14c-0800f2e92a4d")
 		(property "Reference" "R1"
-			(at 234.95 34.2899 0)
+			(at 229.87 34.2899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4733,7 +4769,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 234.95 36.8299 0)
+			(at 229.87 36.8299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4744,7 +4780,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 230.632 35.56 90)
+			(at 234.188 35.56 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5049,6 +5085,84 @@
 			(project "NX-Edge"
 				(path "/801a8456-ae35-4380-8992-bdd17fb616f2/ba176ac2-bdff-46f0-a393-24a76f8edda8"
 					(reference "#PWR09")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 248.92 30.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3abebe35-801d-4910-90eb-c008f8d42afe")
+		(property "Reference" "#PWR034"
+			(at 248.92 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 248.92 25.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 248.92 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 248.92 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 248.92 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "27b5151b-05cf-4ac1-ad0e-364d34ac9d61")
+		)
+		(instances
+			(project "NX-Edge"
+				(path "/801a8456-ae35-4380-8992-bdd17fb616f2/ba176ac2-bdff-46f0-a393-24a76f8edda8"
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)
@@ -7856,6 +7970,87 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 248.92 48.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b1d8a2f3-4ba2-45a6-929b-221bfaab0780")
+		(property "Reference" "R25"
+			(at 250.444 47.244 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 250.444 49.784 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 247.142 48.26 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 248.92 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 248.92 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bd5ad5aa-447a-4e14-82e2-53dbd68e5694")
+		)
+		(pin "2"
+			(uuid "0e36b9d6-7e76-43b4-a088-e038fca6abc6")
+		)
+		(instances
+			(project "NX-Edge"
+				(path "/801a8456-ae35-4380-8992-bdd17fb616f2/ba176ac2-bdff-46f0-a393-24a76f8edda8"
+					(reference "R25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:Thermistor_NTC")
 		(at 199.39 78.74 0)
 		(unit 1)
@@ -8435,7 +8630,8 @@
 	)
 	(symbol
 		(lib_id "Jumper:SolderJumper_2_Bridged")
-		(at 232.41 44.45 270)
+		(at 232.41 44.45 90)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8443,10 +8639,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "eae9a37b-9c3f-4f6a-9c57-96e25dad6eda")
 		(property "Reference" "JP1"
-			(at 234.95 43.1799 90)
+			(at 229.87 43.1799 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8457,7 +8652,7 @@
 			)
 		)
 		(property "Value" "CUT2DISABLE"
-			(at 234.95 45.7199 90)
+			(at 229.87 45.7199 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8479,7 +8674,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 226.06 44.45 0)
+			(at 238.76 44.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8490,7 +8685,7 @@
 			)
 		)
 		(property "Description" "Solder Jumper, 2-pole, closed/bridged"
-			(at 227.33 44.45 0)
+			(at 237.49 44.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
