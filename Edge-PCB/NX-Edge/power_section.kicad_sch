@@ -4,6 +4,12 @@
 	(generator_version "10.0")
 	(uuid "72f0756e-9abb-4544-8033-e88a5e4b8aa1")
 	(paper "A4")
+	(title_block
+		(title "NX-Edge Mk 1")
+		(rev "Mk 1.1")
+		(company "Ghost3379")
+		(comment 1 "IF NOT SPECIFID IN [0x0x] THEN ALL PASSIVE PARTS ARE IN: [0402]")
+	)
 	(lib_symbols
 		(symbol "BQ25170DSGR:BQ25170DSGR"
 			(pin_names

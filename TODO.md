@@ -22,6 +22,7 @@ MK1 URGENT FIXES:
 
 IDEAS for MK2:
 [ ] Swap to ESP32-S31 (or S4 when out)
+[ ] SW pads need pmos switch, so not all lipo power flows over switch
 [ ] Have VN on M2 conector
 [ ] More GPIOs on Edge conector and castalated holes
 [ ] More flash or RAM, or both

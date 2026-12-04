@@ -4,6 +4,12 @@
 	(generator_version "10.0")
 	(uuid "ede12750-5c46-43d0-9e7e-767f9a39dbbd")
 	(paper "A4")
+	(title_block
+		(title "NX-Edge Mk 1")
+		(rev "Mk 1.1")
+		(company "Ghost3379")
+		(comment 1 "IF NOT SPECIFID IN [0x0x] THEN ALL PASSIVE PARTS ARE IN: [0402]")
+	)
 	(lib_symbols
 		(symbol "CPH3225A:CPH3225A"
 			(pin_names
@@ -4894,7 +4900,7 @@
 	)
 	(wire
 		(pts
-			(xy 254 119.38) (xy 254 124.46)
+			(xy 266.7 115.57) (xy 266.7 120.65)
 		)
 		(stroke
 			(width 0)
@@ -4974,7 +4980,7 @@
 	)
 	(wire
 		(pts
-			(xy 243.84 135.89) (xy 243.84 134.62)
+			(xy 256.54 132.08) (xy 256.54 130.81)
 		)
 		(stroke
 			(width 0)
@@ -4994,7 +5000,7 @@
 	)
 	(wire
 		(pts
-			(xy 243.84 134.62) (xy 242.57 134.62)
+			(xy 256.54 130.81) (xy 255.27 130.81)
 		)
 		(stroke
 			(width 0)
@@ -5044,7 +5050,7 @@
 	)
 	(wire
 		(pts
-			(xy 247.65 121.92) (xy 242.57 121.92)
+			(xy 260.35 118.11) (xy 255.27 118.11)
 		)
 		(stroke
 			(width 0)
@@ -5134,7 +5140,7 @@
 	)
 	(wire
 		(pts
-			(xy 254 124.46) (xy 242.57 124.46)
+			(xy 266.7 120.65) (xy 255.27 120.65)
 		)
 		(stroke
 			(width 0)
@@ -5294,7 +5300,7 @@
 	)
 	(wire
 		(pts
-			(xy 247.65 121.92) (xy 247.65 119.38)
+			(xy 260.35 118.11) (xy 260.35 115.57)
 		)
 		(stroke
 			(width 0)
@@ -5565,7 +5571,7 @@
 	)
 	(hierarchical_label "TX"
 		(shape bidirectional)
-		(at 242.57 158.75 0)
+		(at 255.27 154.94 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5620,7 +5626,7 @@
 	)
 	(hierarchical_label "RST"
 		(shape output)
-		(at 242.57 127 0)
+		(at 255.27 123.19 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5631,7 +5637,7 @@
 	)
 	(hierarchical_label "IO9"
 		(shape bidirectional)
-		(at 242.57 151.13 0)
+		(at 255.27 147.32 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5653,7 +5659,7 @@
 	)
 	(hierarchical_label "RX"
 		(shape bidirectional)
-		(at 242.57 156.21 0)
+		(at 255.27 152.4 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5745,7 +5751,7 @@
 	)
 	(hierarchical_label "IO8"
 		(shape bidirectional)
-		(at 242.57 153.67 0)
+		(at 255.27 149.86 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5756,7 +5762,7 @@
 	)
 	(hierarchical_label "IO11"
 		(shape bidirectional)
-		(at 242.57 132.08 0)
+		(at 255.27 128.27 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5925,7 +5931,7 @@
 	)
 	(hierarchical_label "IO1"
 		(shape bidirectional)
-		(at 242.57 129.54 0)
+		(at 255.27 125.73 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6547,7 +6553,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 254 119.38 0)
+		(at 266.7 115.57 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6557,7 +6563,7 @@
 		(dnp no)
 		(uuid "45f24437-6c81-4247-a739-dbd637366f65")
 		(property "Reference" "#PWR099"
-			(at 254 123.19 0)
+			(at 266.7 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6568,7 +6574,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 254 114.3 90)
+			(at 266.7 110.49 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6578,7 +6584,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 254 119.38 0)
+			(at 266.7 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6589,7 +6595,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 254 119.38 0)
+			(at 266.7 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6600,7 +6606,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 254 119.38 0)
+			(at 266.7 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6624,7 +6630,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_01x06_Pin")
-		(at 237.49 127 0)
+		(at 250.19 123.19 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6634,7 +6640,7 @@
 		(dnp no)
 		(uuid "4972f455-c181-49b4-ac95-84ee67cd7f44")
 		(property "Reference" "J9"
-			(at 233.934 128.016 90)
+			(at 246.634 124.206 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6644,7 +6650,7 @@
 			)
 		)
 		(property "Value" "TOP"
-			(at 235.966 128.016 90)
+			(at 248.666 124.206 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6654,7 +6660,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
-			(at 237.49 127 0)
+			(at 250.19 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6665,7 +6671,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 237.49 127 0)
+			(at 250.19 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6676,7 +6682,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x06, script generated"
-			(at 237.49 127 0)
+			(at 250.19 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6793,7 +6799,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_01x04_Pin")
-		(at 237.49 153.67 0)
+		(at 250.19 149.86 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6803,7 +6809,7 @@
 		(dnp no)
 		(uuid "64fbd02a-0df3-4c46-a3ea-7f5da1ea081c")
 		(property "Reference" "J5"
-			(at 234.442 154.94 90)
+			(at 247.142 151.13 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6813,7 +6819,7 @@
 			)
 		)
 		(property "Value" "BOTTOM"
-			(at 236.22 154.94 90)
+			(at 248.92 151.13 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6823,7 +6829,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
-			(at 237.49 153.67 0)
+			(at 250.19 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6834,7 +6840,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 237.49 153.67 0)
+			(at 250.19 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6845,7 +6851,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x04, script generated"
-			(at 237.49 153.67 0)
+			(at 250.19 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6888,8 +6894,7 @@
 		(dnp no)
 		(uuid "6950e309-345c-4650-a3c7-7ed549af7f79")
 		(property "Reference" "P1"
-			(at 162.56 40.64 0)
-			(hide yes)
+			(at 160.02 40.64 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6900,7 +6905,7 @@
 			)
 		)
 		(property "Value" "S2B-PH-SM4-TB"
-			(at 153.924 51.816 0)
+			(at 153.924 50.546 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7474,7 +7479,7 @@
 	)
 	(symbol
 		(lib_id "power:VBUS")
-		(at 247.65 119.38 0)
+		(at 260.35 115.57 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7484,7 +7489,7 @@
 		(dnp no)
 		(uuid "931d7fe3-8c79-4e44-8462-ac6ee3b73435")
 		(property "Reference" "#PWR026"
-			(at 247.65 123.19 0)
+			(at 260.35 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7495,7 +7500,7 @@
 			)
 		)
 		(property "Value" "VBUS"
-			(at 247.65 114.3 90)
+			(at 260.35 110.49 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7505,7 +7510,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 247.65 119.38 0)
+			(at 260.35 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7516,7 +7521,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 247.65 119.38 0)
+			(at 260.35 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7527,7 +7532,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VBUS\""
-			(at 247.65 119.38 0)
+			(at 260.35 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9022,7 +9027,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 243.84 135.89 0)
+		(at 256.54 132.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9033,7 +9038,7 @@
 		(fields_autoplaced yes)
 		(uuid "f58e5edb-43a0-4875-a544-e7dae7eba1fc")
 		(property "Reference" "#PWR0104"
-			(at 243.84 142.24 0)
+			(at 256.54 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9044,7 +9049,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 243.84 140.97 0)
+			(at 256.54 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9054,7 +9059,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 243.84 135.89 0)
+			(at 256.54 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9065,7 +9070,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 243.84 135.89 0)
+			(at 256.54 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9076,7 +9081,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 243.84 135.89 0)
+			(at 256.54 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
