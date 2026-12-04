@@ -37,6 +37,13 @@ All active ICs, connectors, and passives are populated on the **Top layer (`F.Cu
   <em>NX-Edge Top-Down 3D View — M.2 2260 Key B form factor with single-sided top assembly.</em>
 </p>
 
+<p align="center">
+  <img src="pictures/NX-Edge_PCB_overview.png" alt="NX-Edge Annotated PCB Overview" width="85%">
+</p>
+<p align="center">
+  <em>NX-Edge Annotated PCB Overview — All ICs, connectors, and key hardware blocks.</em>
+</p>
+
 ### Subsystem Block Overview
 
 <p align="center">
@@ -231,7 +238,7 @@ All onboard I2C peripherals share a single hardware I2C bus:
 ### 6.1 M.2 Key B Edge Connector (75 Pins)
 
 <p align="center">
-  <img src="pictures/NX-Edge_M2_pinout.png" alt="NX-Edge M.2 Key B Pinout & Onboard Hardware Map" width="90%">
+  <img src="pictures/NX-Edge_M2B-pinout.png" alt="NX-Edge M.2 Key B Pinout & Onboard Hardware Map" width="90%">
 </p>
 <p align="center">
   <em>NX-Edge M.2 Key B Pinout & Onboard Hardware Control Map.</em>

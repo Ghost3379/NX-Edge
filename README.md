@@ -13,10 +13,17 @@
 </p>
 
 <p align="center">
-  <img src="docs/pictures/NX-Edge_v1p0_Bottom.png" alt="NX-Edge M.2 2260 16K 3D Bottom View" width="70%">
+  <img src="docs/pictures/NX-Edge_MK1re_20k_raytraced_bottom.png" alt="NX-Edge M.2 2260 20K Raytraced Bottom View" width="70%">
 </p>
 <p align="center">
   <em>NX-Edge Bottom View — Flat single-sided surface with M.2 Key B docking fingers, NO NVME warning, IMU coordinate triad, cut-safe jumpers [SW] & [LED], and GAIN test pad.</em>
+</p>
+
+<p align="center">
+  <img src="docs/pictures/NX-Edge_PCB_overview.png" alt="NX-Edge Annotated PCB Overview" width="85%">
+</p>
+<p align="center">
+  <em>NX-Edge Annotated PCB Overview — Full hardware callout map.</em>
 </p>
 
 ---
