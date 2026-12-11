@@ -1,0 +1,59 @@
+#######################################
+# Syntax Coloring Map For NX-Edge
+#######################################
+
+# Datatypes (KEYWORD1)
+NXEdge	KEYWORD1
+NXEdgeBoard	KEYWORD1
+NXEdgeFuelGauge	KEYWORD1
+NXEdgeRTC	KEYWORD1
+NXEdgeAudio	KEYWORD1
+NXEdgeDateTime	KEYWORD1
+NXEdgeAntenna	KEYWORD1
+NXEdgeBackupMode	KEYWORD1
+NXEdgeTrickleResistor	KEYWORD1
+NXEdgeInitOptions	KEYWORD1
+
+# Methods and Functions (KEYWORD2)
+begin	KEYWORD2
+end	KEYWORD2
+setUserLED	KEYWORD2
+toggleUserLED	KEYWORD2
+setNeoPixelPower	KEYWORD2
+isNeoPixelPowered	KEYWORD2
+setPixel	KEYWORD2
+clearPixel	KEYWORD2
+setAntenna	KEYWORD2
+getAntenna	KEYWORD2
+isUSBConnected	KEYWORD2
+isBootButtonPressed	KEYWORD2
+probeIMU	KEYWORD2
+beginSD	KEYWORD2
+endSD	KEYWORD2
+scanI2C	KEYWORD2
+getVoltage	KEYWORD2
+getPercent	KEYWORD2
+getChargeRate	KEYWORD2
+setAlertThreshold	KEYWORD2
+quickStart	KEYWORD2
+getDateTime	KEYWORD2
+setDateTime	KEYWORD2
+getUnixTime	KEYWORD2
+setUnixTime	KEYWORD2
+configureBackup	KEYWORD2
+writePCM	KEYWORD2
+playTone	KEYWORD2
+playChime	KEYWORD2
+
+# Constants (LITERAL1)
+NX_PIN_LED_USER	LITERAL1
+NX_PIN_NEO_PWR	LITERAL1
+NX_PIN_NEO_DATA	LITERAL1
+NX_PIN_RF_CTRL	LITERAL1
+NX_PIN_AMP_EN	LITERAL1
+NX_PIN_USB_DETECT	LITERAL1
+NX_PIN_I2C_SDA	LITERAL1
+NX_PIN_I2C_SCL	LITERAL1
+NX_ADDR_FUEL_GAUGE	LITERAL1
+NX_ADDR_IMU_BNO085	LITERAL1
+NX_ADDR_RTC_3028	LITERAL1

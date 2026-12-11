@@ -15,7 +15,7 @@
 
 | Parameter | Symbol | Min | Typ | Max | Unit | Notes |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **USB Input Voltage** | $V_{BUS}$ | 4.75 | 5.0 | 5.5 | V | Standard USB Type-C input. |
+| **USB Input Voltage** | $V_{BUS}$ | 4.75 | 5.0 | 5.25 | V | Standard USB Type-C input. |
 | **Battery Input Voltage** | $V_{BAT}$ | 3.0 | 3.7 | 4.2 | V | 1S LiPo / Li-Ion single cell only. |
 | **System Power Rail** | $V_{IN}$ | 3.0 | 4.2–5.0 | 5.5 | V | Auto-switched: $V_{BUS} - V_{diode}$ or $V_{BAT}$. |
 | **System Logic Rail** | $+3V3$ | 3.25 | 3.3 | 3.35 | V | Output from TI TLV62569 buck converter. |
@@ -154,7 +154,7 @@ Ultra-low-power RTC with embedded $32.768\,\text{kHz}$ quartz crystal. Typical c
 
 1. **Option A: Onboard SMD Supercapacitor (`C34`):**
    * Footprint `C34` accommodates a Seiko `CPH3225A` (3.3V, 11 mF) SMD supercapacitor, connected via an unpopulated (`DNP`) 0603 resistor pad `R22` (solder a `0 Ω`–`1 kΩ` 0603 resistor if using `C34`).
-   * **Software Configuration:** Enable the internal trickle charger in RV-3028 register `0x35` (`EEPROM Backup Register`). The chip automatically charges the capacitor from 3.3V when the board is powered.
+   * **Software Configuration:** Enable the internal trickle charger in RV-3028 register `0x37` (`EEPROM Backup Register`). The chip automatically charges the capacitor from 3.3V when the board is powered.
 2. **Option B: External Primary Lithium Coin Cell (CR1220 / CR2025 / CR2032):**
    * Solder an external coin-cell holder to the `VBCK` pad / net.
    * **SAFETY CRITICAL:** The internal trickle charger **MUST BE DISABLED** in software (default state). Never attempt to charge a primary non-rechargeable lithium cell, as it will overheat and leak.

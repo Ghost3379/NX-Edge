@@ -28,6 +28,7 @@ Desktop.ini
 .vscode/
 .idea/
 .history/
+.pio/
 *.swp
 *~
 

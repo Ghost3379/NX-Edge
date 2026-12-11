@@ -1,0 +1,28 @@
+{
+  "name": "NX-Edge",
+  "version": "0.1.0",
+  "description": "Board support library and hardware bring-up suite for the NX-Edge MK1 (ESP32-S3FN8 M.2 2260).",
+  "keywords": [
+    "nx-edge",
+    "esp32-s3",
+    "max17048",
+    "rv-3028",
+    "max98357a",
+    "bno085",
+    "sdmmc",
+    "m2"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ghost3379/NX-Edge.git"
+  },
+  "authors": [
+    {
+      "name": "Ghost3379",
+      "maintainer": true
+    }
+  ],
+  "frameworks": "arduino",
+  "platforms": "espressif32",
+  "headers": "NXEdge.h"
+}
