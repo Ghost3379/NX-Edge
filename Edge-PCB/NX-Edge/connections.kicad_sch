@@ -7087,7 +7087,7 @@
 		(in_bom no)
 		(on_board yes)
 		(in_pos_files no)
-		(dnp no)
+		(dnp yes)
 		(uuid "6c2f8567-ebf4-4a0a-9311-895d19fc16c4")
 		(property "Reference" "R22"
 			(at 217.17 69.8499 0)

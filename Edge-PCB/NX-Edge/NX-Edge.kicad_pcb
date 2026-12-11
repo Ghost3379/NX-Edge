@@ -2426,6 +2426,32 @@
 				)
 			)
 		)
+		(property "LCSC" "C42420967"
+			(at 0 0 315)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dd11cf31-d7cf-46cb-b557-0c5b06736fdb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufactor number" "2.D.1.400000920"
+			(at 0 0 315)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "567f984e-d124-4fea-9e76-0414e822927e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "Crystal*")
 		(path "/cf6c865b-ca4a-4107-b146-20ee76f1d456/c5f896fc-2b1e-4a13-8bbf-c9cc9e550982")
 		(sheetname "/Logic section/")
@@ -5762,7 +5788,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr smd exclude_from_pos_files exclude_from_bom)
+		(attr smd exclude_from_pos_files exclude_from_bom dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.237258 0.5225)
@@ -7205,7 +7231,7 @@
 				(extension_offset 0.5)
 				(keep_text_aligned yes)
 			)
-			(gr_text "3.25"
+			(gr_text "3,25"
 				(at 141.975 53.4875 0)
 				(layer "Dwgs.User")
 				(uuid "55d83e55-2f65-47c5-856e-c37bd8b0242e")
@@ -15698,9 +15724,9 @@
 			(render_cache "+" 90
 				(polygon
 					(pts
-						(xy 133.545053 87.532212) (xy 133.341843 87.532212) (xy 133.341843 87.395582) (xy 133.545053 87.395582)
-						(xy 133.545053 87.1912) (xy 133.682611 87.1912) (xy 133.682611 87.395582) (xy 133.885821 87.395582)
-						(xy 133.885821 87.532212) (xy 133.682611 87.532212) (xy 133.682611 87.737131) (xy 133.545053 87.737131)
+						(xy 133.559268 87.4203) (xy 133.559268 87.208639) (xy 133.679143 87.208639) (xy 133.679143 87.4203)
+						(xy 133.88968 87.4203) (xy 133.88968 87.540174) (xy 133.679143 87.540174) (xy 133.679143 87.751835)
+						(xy 133.559268 87.751835) (xy 133.559268 87.540174) (xy 133.346484 87.540174) (xy 133.346484 87.4203)
 					)
 				)
 			)

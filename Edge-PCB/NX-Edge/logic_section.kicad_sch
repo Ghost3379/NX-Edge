@@ -9936,6 +9936,28 @@
 				)
 			)
 		)
+		(property "LCSC" "C42420967"
+			(at 147.32 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufactor number" "2.D.1.400000920"
+			(at 147.32 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "a3965627-8f3b-4232-969b-014ae0a09b54")
 		)
