@@ -6877,6 +6877,7 @@
 				)
 			)
 		)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 8.85 0)
