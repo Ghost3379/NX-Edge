@@ -29,7 +29,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             git build-essential cmake ninja-build ccache libffi-dev libssl-dev \
-            dfu-util libusb-1.0-0 gettext python3-pip python3-venv
+            dfu-util libusb-1.0-0 gettext python3-pip python3-venv uncrustify
 
       - name: Clone CircuitPython
         run: |
@@ -46,11 +46,19 @@ jobs:
           echo 'FROZEN_MPY_DIRS += $(TOP)/frozen/nx_edge' >> \
             circuitpython/ports/espressif/boards/nx_edge/mpconfigboard.mk
 
-      - name: Fetch CircuitPython submodules & build mpy-cross
+      - name: Fetch CircuitPython tags, espressif submodules & frozen libs
         working-directory: circuitpython
         run: |
-          python3 -m pip install --break-system-packages -r requirements-dev.txt
-          make -C ports/espressif fetch-port-submodules
+          make fetch-tags
+          python3 tools/ci_fetch_deps.py espressif
+          git submodule update --init --depth 1 \
+            frozen/Adafruit_CircuitPython_NeoPixel \
+            frozen/Adafruit_CircuitPython_BusDevice \
+            frozen/Adafruit_CircuitPython_Register
+
+      - name: Build mpy-cross
+        working-directory: circuitpython
+        run: |
           make -C mpy-cross -j"$(nproc)"
 
       - name: Install ESP-IDF toolchain for esp32s3
@@ -63,6 +71,10 @@ jobs:
         shell: bash
         run: |
           source esp-idf/export.sh
+          python3 -m pip install --quiet \
+            cascadetoml jinja2 typer jsonschema sh "click<8.2.0" \
+            requests polib pyyaml intelhex pyelftools cryptography \
+            minify_html jsmin setuptools tomlkit huffman
           make BOARD=nx_edge -j"$(nproc)"
 
       - name: Upload NX-Edge CircuitPython artifacts
