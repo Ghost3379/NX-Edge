@@ -1,9 +1,6 @@
-# USB identity
-# NOTE: 0x303A / 0x8200 are temporary local-development values (Espressif VID).
-# Before opening an upstream PR to adafruit/circuitpython, register a free
-# open-source PID at https://pid.codes (VID = 0x1209) and update these two lines.
-USB_VID = 0x303A
-USB_PID = 0x8200
+# Official Open-Hardware USB identity (pid.codes PR #1513)
+USB_VID = 0x1209
+USB_PID = 0x4E45
 USB_PRODUCT = "NX-Edge"
 USB_MANUFACTURER = "Ghost3379"
 
@@ -22,3 +19,8 @@ CIRCUITPY_ESP_PSRAM_FREQ = 80m
 # Enable native 4-bit SDMMC (sdioio) and I2S audio (audiobusio)
 CIRCUITPY_SDIOIO = 1
 CIRCUITPY_AUDIOBUSIO = 1
+
+# Freeze essential onboard-hardware libraries into flash
+FROZEN_MPY_DIRS += $(TOP)/frozen/Adafruit_CircuitPython_NeoPixel
+FROZEN_MPY_DIRS += $(TOP)/frozen/Adafruit_CircuitPython_BusDevice
+FROZEN_MPY_DIRS += $(TOP)/frozen/Adafruit_CircuitPython_Register

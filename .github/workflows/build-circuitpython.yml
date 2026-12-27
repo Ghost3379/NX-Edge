@@ -1,0 +1,75 @@
+name: Build CircuitPython (NX-Edge)
+
+on:
+  workflow_dispatch:
+    inputs:
+      circuitpython_ref:
+        description: "CircuitPython git tag or branch (e.g. main, 9.2.7)"
+        required: false
+        default: "main"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout NX-Edge
+        uses: actions/checkout@v4
+        with:
+          path: nx-edge
+
+      - name: Free disk space for ESP-IDF & CircuitPython
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            git build-essential cmake ninja-build ccache libffi-dev libssl-dev \
+            dfu-util libusb-1.0-0 gettext python3-pip python3-venv
+
+      - name: Clone CircuitPython
+        run: |
+          git clone --depth 1 --branch "${{ inputs.circuitpython_ref || 'main' }}" \
+            https://github.com/adafruit/circuitpython.git circuitpython
+
+      - name: Copy NX-Edge board definition & built-in nx_edge driver
+        run: |
+          cp -r nx-edge/firmware/CircuitPython/boards/nx_edge \
+            circuitpython/ports/espressif/boards/nx_edge
+          mkdir -p circuitpython/frozen/nx_edge
+          cp nx-edge/firmware/CircuitPython/examples/lib/nx_edge.py \
+            circuitpython/frozen/nx_edge/nx_edge.py
+          echo 'FROZEN_MPY_DIRS += $(TOP)/frozen/nx_edge' >> \
+            circuitpython/ports/espressif/boards/nx_edge/mpconfigboard.mk
+
+      - name: Fetch CircuitPython submodules & build mpy-cross
+        working-directory: circuitpython
+        run: |
+          python3 -m pip install --break-system-packages -r requirements-dev.txt
+          make -C ports/espressif fetch-port-submodules
+          make -C mpy-cross -j"$(nproc)"
+
+      - name: Install ESP-IDF toolchain for esp32s3
+        working-directory: circuitpython/ports/espressif
+        run: |
+          esp-idf/install.sh esp32s3
+
+      - name: Build NX-Edge CircuitPython firmware
+        working-directory: circuitpython/ports/espressif
+        shell: bash
+        run: |
+          source esp-idf/export.sh
+          make BOARD=nx_edge -j"$(nproc)"
+
+      - name: Upload NX-Edge CircuitPython artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: circuitpython-nx_edge
+          path: |
+            circuitpython/ports/espressif/build-nx_edge/firmware.bin
+            circuitpython/ports/espressif/build-nx_edge/firmware.uf2
+          if-no-files-found: error

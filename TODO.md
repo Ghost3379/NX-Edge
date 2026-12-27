@@ -13,7 +13,7 @@ General:
 [x] Redo manual text
     [x] Update graphics and block diagrams with drawio/kicad renders
 [ ] KiCad [ symbol/ footprint/ 3d model] for people who want to implement it in their build
-[ ] Test full board functionality
+[x] Test full board functionality
 
 MK1 URGENT FIXES:
 [x] IMPORTANT: Swap Oscillator footprint to have oscialtar pads diagonal (Y1, 40MHz for ESP)
